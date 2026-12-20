@@ -36,166 +36,6 @@ import {
 } from "./data/hearthV4.js";
 
 // ==========================================
-// DATA: CORE RULES
-// ==========================================
-const CORE_RULES = [
-  {
-    id: 'resolution',
-    title: 'Resolution & Degrees of Success',
-    summary: '2d10 + Attribute + Skill Rank against calibrated TNs.',
-    traits: ['NO-BLANK'],
-    content: [
-      {
-        heading: 'Core Dice Formula',
-        body: 'Roll 2d10 + Attribute (Might, Reflex, Wits, Spirit) + Skill Rank against a calibrated Target Number (TN).'
-      },
-      {
-        heading: 'Calibrated TN Ladder',
-        table: {
-          headers: ['Difficulty', 'TN', 'Example Use'],
-          rows: [
-            ['Easy', '9', 'Clear tracks in soft mud, calm camp prep'],
-            ['Standard', '12', 'Default Rig check, basic Rite-Weaving utility'],
-            ['Challenging', '14', 'Volatile organ extraction, harried climb'],
-            ['Hard', '16', 'Direct ambush intercept, thick brush sniping'],
-            ['Near Impossible', '19', 'Soloing an Apex edge without Prep Leverage']
-          ]
-        }
-      },
-      {
-        heading: 'Degrees of Success',
-        bullets: [
-          'Miss (< TN): Action fails to achieve its clean intent; triggers backlash, Usable Dregs (on Harvest), or Cycle friction.',
-          'Success (≥ TN): Clean intent achieved.',
-          'Strong Success (≥ TN + 5): Triggers weapon/trap Strong riders, ignores partial brush cover, or upgrades threat.',
-          'Exceptional Success (≥ TN + 10): Peak execution; maximum extraction or severe wound escalation.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'attrition',
-    title: 'Heart Dice, Strain & Wounds',
-    summary: 'Distinct attrition tracks: Nerve (Strain) vs. Physical Trauma (Wounds).',
-    traits: ['CYCLE'],
-    content: [
-      {
-        heading: 'Heart Dice (Pool: 3 + Spirit)',
-        bullets: [
-          'Spend 1 Heart Die (d6) to boost a high-stakes roll, fuel Rite-Weaving Modifiers, or perform a Heart-Die Tempo Bend.',
-          'Rolling a 1: Adds +1 Strain (nerve strain, magical backlash, or gear fatigue).',
-          'Rolling a 6 (Risky Check): Logs +1 Spark directly onto the matching tool or Mastery Track.'
-        ]
-      },
-      {
-        heading: 'Strain Track (0–7)',
-        bullets: [
-          '3 Strain: -1 penalty on precision/nerve rolls (can still push recklessly).',
-          '5 Strain: -2 penalty; minor tremors or tunnel vision.',
-          '7 Strain: Collapse / Nerve Break until stabilized at a Hearth.'
-        ]
-      },
-      {
-        heading: 'Wound Escalation Ladder',
-        bullets: [
-          '3 Minor Wounds → escalate to 1 Major Wound.',
-          '1 Major Wound → alters capability (limping, off-hand penalty, bleeding).',
-          '1 Critical Wound → severe trauma; next hit pushes to Dying.',
-          'Dying → cascading death saves; Field Poultices stabilize bleeding but do not reset Strain.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'effort-tempo',
-    title: 'Effort & Tempo',
-    summary: '2-Effort turn budget, Commit-to-Chain, and the Tempo Deck.',
-    traits: ['2-TILE ARC', 'OFF-BALANCE'],
-    content: [
-      {
-        heading: '2-Effort Turn Budget',
-        bullets: [
-          'Each hunter turn grants 2 Effort (◆ ◆) plus 1 free pivot of 4-way facing or brief callout.',
-          '1 Effort = 1 Beat: Move (up to Speed; 1 in mud/brush/deep water), Strike (1 Swing-Path attack), Interact/Rig/Apply, or Brace/Watch.',
-          'Commit-to-Chain (3 Effort Now): Take a 3rd beat by borrowing 1 Effort from your next Tempo card (or taking +1 Strain if it is your last card of the round).',
-          'Heart-Die Tempo Bend: Spend 1 [HD] out of turn to intercept a monster’s telegraph with a single 1-Effort beat.'
-        ]
-      },
-      {
-        heading: 'Tempo Deck Allocation',
-        bullets: [
-          'Slow / Heavy Actors (e.g., 2×2 Apex Rim): 1 card.',
-          'Normal Hunters: 2 cards.',
-          'Swift / Harrier (High Reflex): 3 cards.',
-          'Flip 1 card at a time. Spend 1 [HD] to Contest/Swap a flipped card with your next card in the deck.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'threat-scaling',
-    title: 'Threat Scaling (HPR vs. MTR)',
-    summary: 'Compare Hunter Power Rating against Monster Threat Rating—no flat CR.',
-    traits: ['BLEND', 'DURABILITY'],
-    content: [
-      {
-        heading: 'Hunter Power Rating (HPR)',
-        bullets: [
-          'Benchmarks: 3–5 Fresh / Vertical Slice · 6–10 Seasoned · 11+ Veteran / Mythic.',
-          'Action & Tempo: Tempo card count + 1 per reliable Interrupt / action-compression feature.',
-          'Reliability Floor: Highest Track coverage + 1 per consistent Heart-Die insulator.',
-          'Attrition Buffer: Durability ceiling (2 = +0, 3 = +1, 4 = +2) + 1 per active Blend/Mark altering fail-states.'
-        ]
-      },
-      {
-        heading: 'Monster Threat Rating (MTR)',
-        bullets: [
-          'Defense TN Band: 12–13 (+2), 14–15 (+4), 16+ (+6).',
-          'Tempo & Floor: Active card count + 2 if protected by Minimum Tempo Floor or Thrash reaction.',
-          'Footprint & Reach: 1×1 (+1), 2×2 (+3), multi-lane sweeps (+1).',
-          'Edge Density: +1 per hidden Edge requiring Inspect, Harvest, or Rig counters.'
-        ]
-      },
-      {
-        heading: 'Prep Delta Table (MTR − Party Avg HPR)',
-        table: {
-          headers: ['Delta', 'Table Feel', 'GM Tuning Note'],
-          rows: [
-            ['−2 or lower', 'Clearing / Skirmish', 'Use for non-kill objectives, escorts, or draining supplies.'],
-            ['0 (Peer)', 'Grinder', 'Fair exchange; tests Blends and Cycle ticks.'],
-            ['+1 to +2 (Default)', 'Underdog Hunt', 'Requires scouting, traps, or 2-Effort coordination.'],
-            ['+3 or higher', 'Apex / Crisis', 'Needs Prep Ledger counters, terrain denial, or Hearth Scars.']
-          ]
-        }
-      }
-    ]
-  },
-  {
-    id: 'hearth-rests',
-    title: 'Hearth Rests & Retreats',
-    summary: 'Time-budgeted recovery beside a fire, and mid-hunt retreat costs.',
-    traits: ['CYCLE', 'DURABILITY'],
-    content: [
-      {
-        heading: 'Time-Budgeted Recovery',
-        table: {
-          headers: ['Rest Length', 'Recovery', 'Prep & Repairs'],
-          rows: [
-            ['1 Watch (4 hrs)', 'Refill Heart Dice; reset Strain to 0', '1 focused prep slot/hunter; repair 1 Durability box'],
-            ['2 Watches (8 hrs)', 'All 1-Watch recovery', '+1 extra prep slot OR clear 1 Minor / stabilize 1 Major Wound (with Poultice)'],
-            ['Overnight (12+ hrs)', 'Full reset; auto-clear 1 Minor Wound', 'Clear 2 Minor / stabilize 1 Major (with Poultice); repair all non-broken gear']
-          ]
-        }
-      },
-      {
-        heading: 'Mid-Hunt Retreat Penalty',
-        body: 'Pulling back to a Hearth mid-hunt grants full recovery and keeps all earned Prep Ledger checks, but advances the monster’s Cycle by +1 unless the party left a Ward or Bait distraction behind.'
-      }
-    ]
-  }
-];
-
-// ==========================================
 // COMPONENT: TRAIT CHIP
 // ==========================================
 function TraitChip({ label, onClick }) {
@@ -422,8 +262,8 @@ export default function App() {
   }, [q]);
 
   const filteredTraps = useMemo(() => {
-    if (!q) return TRAPS_TABLE;
-    return TRAPS_TABLE.filter(
+    if (!q) return EQUIPMENT.traps;
+    return EQUIPMENT.traps.filter(
       (t) =>
         t.name.toLowerCase().includes(q) ||
         t.trigger.toLowerCase().includes(q) ||
@@ -455,8 +295,8 @@ export default function App() {
   }, [q]);
 
   const filteredTraits = useMemo(() => {
-    if (!q) return TRAITS_DATA;
-    return TRAITS_DATA.filter(
+    if (!q) return TRAITS;
+    return TRAITS.filter(
       (t) =>
         t.label.toLowerCase().includes(q) ||
         t.category.toLowerCase().includes(q) ||
