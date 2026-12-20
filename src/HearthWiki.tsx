@@ -406,8 +406,8 @@ export default function App() {
   }, [q]);
 
   const filteredTracks = useMemo(() => {
-    if (!q) return MASTERY_TRACKS;
-    return MASTERY_TRACKS.filter(
+    if (!q) return MASTERIES;
+    return MASTERIES.filter(
       (t) =>
         t.name.toLowerCase().includes(q) ||
         t.subtitle.toLowerCase().includes(q) ||
@@ -677,7 +677,7 @@ export default function App() {
             </section>
           )}
 
-          {/* ---------- MASTERY TRACKS ---------- */}
+          {/* ---------- MASTERIES ---------- */}
           {(activeSection === 'masteries' || q) && filteredTracks.length > 0 && (
             <section className="mb-10">
               <div className="flex items-center gap-2 mb-5 border-b border-stone-800 pb-2">
