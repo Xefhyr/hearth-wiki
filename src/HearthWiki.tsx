@@ -22,6 +22,18 @@ import {
   Home,
   Wrench
 } from 'lucide-react';
+import {
+  SYNC_META,
+  CORE_RULES,
+  MASTERIES,
+  BLEND_MATRIX,
+  COMBOS,
+  RITE_WEAVING,
+  EQUIPMENT,
+  SETTLEMENTS,
+  MONSTERS,
+  TRAITS,
+} from "./data/hearthV4.js";
 
 // ==========================================
 // DATA: TRAITS GLOSSARY
