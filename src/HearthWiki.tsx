@@ -717,7 +717,7 @@ export default function App() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-stone-800/70">
-                      {FIRE_RADIUS.map((fr) => (
+                      {SETTLEMENTS.fireRadius.map((fr) => (
                         <tr key={fr.level} className="hover:bg-stone-800/30">
                           <td className="px-4 py-3 font-mono font-bold text-amber-300">{fr.level}</td>
                           <td className="px-4 py-3 font-serif font-semibold text-stone-100">{fr.state}</td>
@@ -734,7 +734,7 @@ export default function App() {
                   Building Archetype Cards (Status Track 1–3)
                 </h3>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  {BUILDING_DECK.map((b) => (
+                  {sG_DECK.map((b) => (
                     <div
                       key={b.name}
                       className="rounded-lg border border-stone-800 bg-[#1e1b17] p-4"
