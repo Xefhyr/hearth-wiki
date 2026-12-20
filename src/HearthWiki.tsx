@@ -223,7 +223,7 @@ export default function App() {
   ];
 
   const handleTraitClick = (label) => {
-    const found = TRAITS_DATA.find((t) => t.id === label.toUpperCase());
+    const found = TRAITS.find((t) => t.id === label.toUpperCase());
     if (found) setSelectedTrait(found);
   };
 
@@ -273,8 +273,8 @@ export default function App() {
   }, [q]);
 
   const filteredPackages = useMemo(() => {
-    if (!q) return STARTING_PACKAGES;
-    return STARTING_PACKAGES.filter(
+    if (!q) return EQUIPMENT.startingPackages;
+    return EQUIPMENT.startingPackages.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.weapon.toLowerCase().includes(q) ||
