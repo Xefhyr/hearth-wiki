@@ -717,7 +717,7 @@ export default function App() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-stone-800/70">
-                      {SETTLEMENTS.fireRadius.map((fr) => (
+                      {SETTLEMENTS.fireRadius((fr) => (
                         <tr key={fr.level} className="hover:bg-stone-800/30">
                           <td className="px-4 py-3 font-mono font-bold text-amber-300">{fr.level}</td>
                           <td className="px-4 py-3 font-serif font-semibold text-stone-100">{fr.state}</td>
